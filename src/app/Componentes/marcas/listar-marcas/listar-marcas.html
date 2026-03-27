@@ -1,0 +1,82 @@
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-3">
+
+        <div class="card-header text-center bg-light py-4">
+            <h2 class="fw-bold text-secondary m-0">LISTA DE MARCAS</h2>
+
+            <div class="d-flex justify-content-center my-4">
+                <div class="input-group input-group-lg w-50 shadow-sm">
+                    <span class="input-group-text bg-info text-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+                    <input type="text" class="form-control" placeholder="Buscar por nombre..." [(ngModel)]="nombre"
+                        (ngModelChange)="buscarMarcaPorNombre($event)">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            @if (marcaBuscada.idMarca) {
+            <div class="d-flex justify-content-center my-4">
+                <div class="w-75 shadow-lg rounded overflow-hidden">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead class="table-warning">
+                            <tr class="text-center">
+                                <th>ID</th>
+                                <th>NOMBRE</th>
+                                <th>PAIS ORIGEN</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-center">
+                            <tr>
+                                <td>{{marcaBuscada.idMarca}}</td>
+                                <td>{{marcaBuscada.nombre}}</td>
+                                <td>{{marcaBuscada.paisOrigen}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            }
+
+            <table class="table table-striped table-hover align-middle">
+                <thead class="table-info">
+                    <tr class="text-center">
+                        <th>ID</th>
+                        <th>NOMBRE</th>
+                        <th>PAIS ORIGEN</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (marca of marcas; track marca.idMarca) {
+                    <tr class="text-center">
+                        <td>{{marca.idMarca}}</td>
+                        <td class="fw-semibold">{{marca.nombre}}</td>
+                        <td>{{marca.paisOrigen}}</td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <button class="btn btn-sm btn-outline-warning shadow-sm" (click)="editar(marca)">
+                                    <i class="bi bi-pencil"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger shadow-sm" (click)="eliminar(marca)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td class="text-center text-muted py-4" colspan="4">
+                            No existen marcas registradas.
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
